@@ -1,0 +1,704 @@
+/* =========================================================
+   style.css — Gauri Sharma Portfolio
+   Beginner tip: change the colours in :root to restyle
+   the whole website in one place.
+   ========================================================= */
+
+/* ---------- 1. Colour and size variables ---------- */
+:root {
+  --primary: #4f46e5;        /* main indigo colour */
+  --primary-dark: #3730a3;
+  --accent: #06b6d4;         /* cyan highlight */
+  --text: #1f2937;           /* dark text */
+  --text-light: #6b7280;     /* grey text */
+  --bg: #ffffff;
+  --bg-alt: #f5f7fb;         /* light background for alternate sections */
+  --border: #e5e7eb;
+  --radius: 12px;
+  --shadow: 0 8px 24px rgba(31, 41, 55, 0.08);
+  --header-height: 70px;
+}
+
+/* ---------- 2. Basic reset ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;                    /* smooth scrolling for menu links */
+  scroll-padding-top: var(--header-height);   /* keeps headings below the fixed header */
+}
+
+body {
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+}
+
+img, video {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Centres content and limits its width */
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ---------- 3. Header and navigation ---------- */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--header-height);
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom: 1px solid var(--border);
+  z-index: 100;
+  transition: box-shadow 0.3s;
+}
+
+.header.scrolled {
+  box-shadow: var(--shadow);
+}
+
+.navbar {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.logo-placeholder {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 0.95rem;
+}
+
+.logo-img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 26px;
+}
+
+.nav-link {
+  font-weight: 500;
+  color: var(--text-light);
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+/* Hamburger button — hidden on large screens */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+}
+
+.menu-toggle span {
+  width: 25px;
+  height: 3px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+/* Turns the hamburger into an "X" when the menu is open */
+.menu-toggle.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.menu-toggle.open span:nth-child(2) { opacity: 0; }
+.menu-toggle.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* ---------- 4. Buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: 12px 26px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  border: 2px solid var(--primary);
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--primary);
+}
+
+.btn-outline:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-small {
+  padding: 8px 18px;
+  font-size: 0.9rem;
+}
+
+/* ---------- 5. Home (hero) section ---------- */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: var(--header-height);
+  background: linear-gradient(135deg, #eef2ff 0%, #ecfeff 100%);
+}
+
+.hero-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.hero-greeting {
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.hero-name {
+  font-size: clamp(2.4rem, 6vw, 3.8rem);  /* font grows/shrinks with screen size */
+  line-height: 1.1;
+  margin: 6px 0 12px;
+}
+
+.hero-course {
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.hero-intro {
+  color: var(--text-light);
+  font-size: 1.1rem;
+  max-width: 520px;
+  margin-bottom: 28px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* Profile photo placeholder (circle with dashed border) */
+.profile-placeholder,
+.profile-photo {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.profile-placeholder {
+  border: 3px dashed var(--primary);
+  background: #fff;
+  display: grid;
+  place-items: center;
+  color: var(--text-light);
+  font-weight: 600;
+  box-shadow: var(--shadow);
+}
+
+.profile-photo {
+  object-fit: cover;
+  border: 5px solid #fff;
+  box-shadow: var(--shadow);
+}
+
+/* ---------- 6. General section styles ---------- */
+.section {
+  padding: 90px 0;
+}
+
+.section-alt {
+  background: var(--bg-alt);
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 50px;
+  position: relative;
+}
+
+/* Small coloured line under each section title */
+.section-title::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  margin: 12px auto 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+}
+
+/* ---------- 7. About section ---------- */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.about-text p {
+  font-size: 1.1rem;
+  color: var(--text-light);
+}
+
+.about-details {
+  background: var(--bg-alt);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.detail-item:last-child {
+  border-bottom: none;
+}
+
+.detail-label {
+  font-weight: 600;
+}
+
+.detail-value {
+  color: var(--text-light);
+  text-align: right;
+}
+
+/* ---------- 8. Skills section ---------- */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.skill-card {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 32px 20px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s;
+}
+
+.skill-card:hover {
+  transform: translateY(-6px);
+}
+
+.skill-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.skill-card h3 {
+  font-size: 1.1rem;
+}
+
+/* ---------- 9. Projects section ---------- */
+.project-card {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 32px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+}
+
+.project-tag {
+  display: inline-block;
+  background: #eef2ff;
+  color: var(--primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
+
+.project-info h3 {
+  font-size: 1.35rem;
+  margin-bottom: 12px;
+}
+
+.project-info p {
+  color: var(--text-light);
+  margin-bottom: 20px;
+}
+
+/* Shared style for poster and video placeholders */
+.media-placeholder {
+  border: 3px dashed #c7d2fe;
+  border-radius: var(--radius);
+  background: var(--bg-alt);
+  display: grid;
+  place-items: center;
+  color: var(--text-light);
+  font-weight: 600;
+}
+
+.poster-placeholder {
+  min-height: 360px;
+}
+
+.video-placeholder {
+  aspect-ratio: 16 / 9;   /* keeps a video shape */
+  margin-bottom: 20px;
+}
+
+.project-poster {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  object-fit: cover;
+}
+
+.project-video {
+  width: 100%;
+  border-radius: var(--radius);
+  margin-bottom: 20px;
+}
+
+/* ---------- 10. Certifications section ---------- */
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.cert-card {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 26px;
+  box-shadow: var(--shadow);
+  border-left: 5px solid var(--primary);
+}
+
+.cert-card h3 {
+  margin-bottom: 6px;
+}
+
+.cert-card p {
+  color: var(--text-light);
+}
+
+.cert-placeholder {
+  border: 2px dashed #c7d2fe;
+  border-left: 5px solid var(--primary);
+}
+
+.placeholder-note {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+/* ---------- 11. Contact section ---------- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 40px;
+}
+
+.contact-links p {
+  color: var(--text-light);
+  margin-bottom: 18px;
+}
+
+.social-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  margin-bottom: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-weight: 600;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.social-link:hover {
+  border-color: var(--primary);
+  transform: translateX(4px);
+}
+
+.social-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+}
+
+.contact-form {
+  background: var(--bg-alt);
+  padding: 28px;
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Yellow notice box: makes the demo status obvious */
+.demo-banner {
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  color: #92400e;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  margin-bottom: 18px;
+}
+
+.contact-form label {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  font: inherit;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 16px;
+  background: #fff;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+.contact-form .input-error {
+  border-color: #dc2626;
+}
+
+.contact-form button {
+  align-self: flex-start;
+}
+
+.form-status {
+  margin-top: 14px;
+  font-weight: 600;
+}
+
+.form-status.error   { color: #dc2626; }
+.form-status.success { color: #047857; }
+
+/* ---------- 12. Footer ---------- */
+.footer {
+  background: var(--text);
+  color: #d1d5db;
+  text-align: center;
+  padding: 24px 0;
+  font-size: 0.9rem;
+}
+
+/* ---------- 13. Back-to-top button ---------- */
+.back-to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: none;
+  background: var(--primary);
+  color: #fff;
+  font-size: 1.3rem;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.back-to-top.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ---------- 14. Fade-in animation on scroll ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================================
+   15. RESPONSIVE DESIGN (Media Queries)
+   These rules apply only on smaller screens.
+   ========================================================= */
+
+/* Tablets and small laptops */
+@media (max-width: 900px) {
+  .project-card,
+  .contact-grid,
+  .about-grid {
+    grid-template-columns: 1fr;   /* stack columns vertically */
+  }
+
+  .poster-placeholder {
+    min-height: 260px;
+  }
+}
+
+/* Mobile phones */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: flex;   /* show hamburger */
+  }
+
+  /* Menu becomes a drop-down panel */
+  .nav-links {
+    position: absolute;
+    top: var(--header-height);
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    gap: 0;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+
+  .nav-links.open {
+    max-height: 400px;
+  }
+
+  .nav-links li {
+    text-align: center;
+  }
+
+  .nav-link {
+    display: block;
+    padding: 14px 0;
+    border-bottom: none;
+  }
+
+  .hero-content {
+    flex-direction: column-reverse;   /* photo on top, text below */
+    text-align: center;
+    padding: 40px 0;
+  }
+
+  .hero-intro {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .profile-placeholder,
+  .profile-photo {
+    width: 200px;
+    height: 200px;
+  }
+
+  .section {
+    padding: 70px 0;
+  }
+
+  .section-title {
+    font-size: 1.7rem;
+  }
+}
+
+/* Very small phones */
+@media (max-width: 420px) {
+  .logo-text {
+    display: none;   /* show only the logo box */
+  }
+
+  .project-card,
+  .contact-form {
+    padding: 18px;
+  }
+}

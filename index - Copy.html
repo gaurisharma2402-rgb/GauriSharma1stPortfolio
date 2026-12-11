@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Basic page settings -->
+  <meta charset="UTF-8">
+  <!-- This line makes the page fit mobile screens properly -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio of Gauri Sharma, First-Year B.Tech CSE student at Indira University.">
+  <title>Gauri Sharma | Portfolio</title>
+
+  <!-- Link to our CSS file (keep style.css in the same folder as this file) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========== HEADER / NAVIGATION BAR ========== -->
+  <header class="header">
+    <nav class="navbar container">
+      <!-- LOGO PLACEHOLDER
+           To use a real logo, replace the <div> below with:
+           <img src="images/logo.png" alt="Gauri Sharma logo" class="logo-img"> -->
+      <a href="#home" class="logo">
+        <div class="logo-placeholder" title="Logo placeholder">GS</div>
+        <span class="logo-text">Gauri Sharma</span>
+      </a>
+
+      <!-- Hamburger button: visible only on small screens -->
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About Me</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#certifications" class="nav-link">Certifications</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ========== HOME SECTION ========== -->
+    <section id="home" class="hero">
+      <div class="container hero-content">
+        <div class="hero-text">
+          <p class="hero-greeting">Hello, I am</p>
+          <h1 class="hero-name">Gauri Sharma</h1>
+          <p class="hero-course">First-Year B.Tech CSE &middot; Semester I &middot; Indira University</p>
+          <p class="hero-intro">I am a tech passionate person with hobbies in sports.</p>
+          <div class="hero-buttons">
+            <a href="#projects" class="btn btn-primary">View My Project</a>
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
+          </div>
+        </div>
+
+        <!-- PROFILE PHOTO (file: images/profile.jpg) -->
+        <img src="images/profile.jpg" alt="Gauri Sharma" class="profile-photo">
+      </div>
+    </section>
+
+    <!-- ========== ABOUT ME SECTION ========== -->
+    <section id="about" class="section">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p>
+              I am a tech passionate person with hobbies in sports. I am currently
+              studying in the First Year of B.Tech in Computer Science and Engineering
+              (Semester I) at Indira University.
+            </p>
+          </div>
+          <div class="about-details reveal">
+            <div class="detail-item">
+              <span class="detail-label">Name</span>
+              <span class="detail-value">Gauri Sharma</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Course</span>
+              <span class="detail-value">B.Tech CSE (First Year)</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Semester</span>
+              <span class="detail-value">Semester I</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">University</span>
+              <span class="detail-value">Indira University</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Hobbies</span>
+              <span class="detail-value">Sports</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SKILLS SECTION ========== -->
+    <section id="skills" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-grid">
+          <div class="skill-card reveal">
+            <div class="skill-icon">{ }</div>
+            <h3>C Programming</h3>
+          </div>
+          <div class="skill-card reveal">
+            <div class="skill-icon">AI</div>
+            <h3>Generative AI</h3>
+          </div>
+          <div class="skill-card reveal">
+            <div class="skill-icon">&#9881;</div>
+            <h3>Digital Productivity Tools</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PROJECTS SECTION ========== -->
+    <section id="projects" class="section">
+      <div class="container">
+        <h2 class="section-title">Projects</h2>
+
+        <article class="project-card reveal">
+          <!-- PROJECT POSTER (file: images/project-poster.jpg)
+               Clicking the poster opens it full size in a new tab. -->
+          <a href="images/project-poster.jpg" target="_blank" rel="noopener">
+            <img src="images/project-poster.jpg" alt="Project poster" class="project-poster">
+          </a>
+
+          <div class="project-info">
+            <span class="project-tag">Mini-Project</span>
+            <h3>Personalized Task Management to increase the Productivity</h3>
+            <p>
+              My App will highlight the priority as a student to be given on daily
+              basis which will help me to focus on my learning.
+            </p>
+
+            <!-- PROJECT VIDEO (file: videos/project-demo.mp4) -->
+            <video controls preload="metadata" class="project-video">
+              <source src="videos/project-demo.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+
+            <a href="https://github.com/gaurisharma2402-rgb" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-small">
+              GitHub Profile
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== CERTIFICATIONS SECTION ========== -->
+    <!-- These are empty placeholders. Replace them ONLY with certificates you have actually earned. -->
+    <section id="certifications" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Certifications</h2>
+        <div class="cert-grid">
+          <div class="cert-card cert-placeholder reveal">
+            <h3>Certificate Name</h3>
+            <p>Issuing Organisation &middot; Year</p>
+            <p class="placeholder-note">Placeholder &ndash; add your certificate details here.</p>
+          </div>
+          <div class="cert-card cert-placeholder reveal">
+            <h3>Certificate Name</h3>
+            <p>Issuing Organisation &middot; Year</p>
+            <p class="placeholder-note">Placeholder &ndash; add your certificate details here.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CONTACT SECTION ========== -->
+    <section id="contact" class="section">
+      <div class="container">
+        <h2 class="section-title">Contact</h2>
+
+        <div class="contact-grid">
+          <div class="contact-links reveal">
+            <p>You can connect with me through:</p>
+            <a href="https://github.com/gaurisharma2402-rgb" target="_blank" rel="noopener noreferrer" class="social-link">
+              <span class="social-icon">GH</span> GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/gauri-sharma-3bb33243b/" target="_blank" rel="noopener noreferrer" class="social-link">
+              <span class="social-icon">in</span> LinkedIn
+            </a>
+          </div>
+
+          <form class="contact-form reveal" id="contactForm" novalidate>
+            <!-- Clear notice that this form does NOT send data anywhere yet -->
+            <div class="demo-banner">
+              <strong>Demonstration only:</strong> this form does not send or store
+              any message. It will work after database connectivity is added.
+            </div>
+
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name">
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com">
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Write your message"></textarea>
+
+            <button type="submit" class="btn btn-primary">Send (Demo)</button>
+            <p class="form-status" id="formStatus" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <p>&copy; <span id="year"></span> Gauri Sharma. All rights reserved.</p>
+  </footer>
+
+  <!-- Back-to-top button (shown by JavaScript after scrolling) -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">&uarr;</button>
+
+  <!-- Link to our JavaScript file (keep script.js in the same folder) -->
+  <script src="script.js"></script>
+</body>
+</html>
